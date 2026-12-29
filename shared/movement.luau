@@ -1,5 +1,4 @@
--- Source engine movement (gamemovement.cpp): friction, acceleration, air strafing, bunnyhopping, and a KZ-style display.
--- The game works in centimetres, Source in units: UnitScale is the size of one.
+-- gamemovement.cpp, more or less. the game works in centimetres, source in units: UnitScale is the size of one
 local c, jump = {}, { air = 0, gain = 0, strafes = 0, side = 0, count = 0, pre = 0, ground = 99 }
 local last, shown, seen = 0, 0, nil
 
@@ -45,7 +44,7 @@ local function Friction(x, y, dt)
     local k = math.max(speed - math.max(speed, c.stop) * c.friction * dt, 0) / speed
     return x * k, y * k
 end
--- In the air the cap limits what we compare and leaves what we add alone. That makes air strafing gain speed.
+-- the cap limits what we compare and leaves what we add alone. that's what makes air strafing gain speed
 local function Accelerate(x, y, wish, speed, cap, accel, dt)
     local room = math.min(speed, cap) - (x * wish.x + y * wish.y)
     if room <= 0 then
@@ -118,7 +117,7 @@ end
 On("player_move", function(m)
     local x, y, dt, speed, wish = m.velocity.x, m.velocity.y, m.dt, m.speed * c.scale, m.wish
     local before = math.sqrt(x * x + y * y)
-    -- Landing leaves a sliver of the step on the ground; a held jump should not pay friction for it.
+    -- landing leaves a sliver of the step on the ground. a held jump shouldn't pay friction for it
     if m.ground and not (m.landed and m.jump and c.hop) then
         x, y = Friction(x, y, dt)
     end
